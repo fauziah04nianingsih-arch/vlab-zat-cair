@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VLab – Zat Cair dan Ciri-cirinya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #4A90E2;
+            --secondary: #FFD166;
+            --success: #06D6A0;
+            --danger: #EF476F;
+            --bg-lab: #EBF4FA;
+            --wood: #D4A373;
+            --dark-blue: #2C3E50;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-lab);
+            background-image: radial-gradient(#d0e4f7 20%, transparent 20%), radial-gradient(#d0e4f7 20%, transparent 20%);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 4px solid var(--primary);
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 0px var(--secondary);
+            font-size: 2.3rem;
+        }
+
+        h2 {
+            text-align: center;
+            color: #555;
+            font-size: 1.2rem;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        h3 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--primary);
+            border-bottom: 3px dashed var(--primary);
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+
+        /* 1. Identitas Siswa */
+        .identity-box {
+            background: #F0F7FF;
+            padding: 20px;
+            border-radius: 16px;
+            border: 2px solid #BCD4E6;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #444;
+        }
+
+        .form-group input {
+            padding: 10px;
+            border: 2px solid #BCD4E6;
+            border-radius: 8px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 8px rgba(74, 144, 226, 0.2);
+        }
+
+        /* 2. Petunjuk Praktikum */
+        .instruction-box {
+            background: #FFF9E6;
+            padding: 15px 20px;
+            border-radius: 16px;
+            border-left: 6px solid var(--secondary);
+            margin: 20px 0;
+        }
+
+        .instruction-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .instruction-box li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        /* 3 & 4. Area Simulasi Lab */
+        .lab-area {
+            background: linear-gradient(to bottom, #e3f2fd, #bbdefb);
+            border-radius: 20px;
+            padding: 20px;
+            border: 3px solid #90caf9;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .shelf {
+            background: var(--wood);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            min-height: 100px;
+            margin-bottom: 40px;
+            box-shadow: inset 0 -10px 0 #b38253, 0 5px 10px rgba(0,0,0,0.15);
+        }
+
+        .item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: grab;
+            user-select: none;
+            transition: transform 0.2s;
+        }
+
+        .item:active { cursor: grabbing; }
+
+        .glass-water {
+            width: 50px;
+            height: 70px;
+            border: 3px solid #B0BEC5;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            position: relative;
+            background: rgba(255,255,255,0.3);
+            overflow: hidden;
+        }
+
+        .water-fill {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 70%;
+            background: rgba(33, 150, 243, 0.7);
+            transition: height 0.4s ease;
+        }
+
+        .item-label {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #333;
+            margin-top: 5px;
+            background: white;
+            padding: 2px 6px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .table-area {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            min-height: 160px;
+            border-bottom: 12px solid var(--wood);
+            padding-bottom: 5px;
+            position: relative;
+        }
+
+        .receiver-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 140px;
+        }
+
+        .receiver-wadah {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .gelas-ukur {
+            width: 50px;
+            height: 120px;
+            border: 3px solid #78909C;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            background: rgba(255,255,255,0.2);
+        }
+        .gelas-ukur::before {
+            content: '- 100ml\A- 75ml\A- 50ml\A- 25ml';
+            white-space: pre; font-size: 8px; color: #555;
+            position: absolute; left: 5px; top: 18px; line-height: 1.8;
+            z-index: 2;
+        }
+
+        .mangkuk-custom {
+            width: 130px;
+            height: 75px;
+            border: 3px solid var(--dark-blue);
+            border-radius: 6px 6px 70px 70px;
+            background: rgba(174, 213, 241, 0.35);
+            box-shadow: inset 0 -8px 15px rgba(255,255,255,0.4), 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .mangkuk-custom::after {
+            content: '';
+            position: absolute;
+            top: 15%;
+            right: 12%;
+            width: 10px;
+            height: 40px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.7), rgba(255,255,255,0));
+            border-radius: 50%;
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
+
+        .toples {
+            width: 80px;
+            height: 90px;
+            border: 3px solid #78909C;
+            border-radius: 10px 10px 15px 15px;
+            background: rgba(255,255,255,0.2);
+        }
+
+        .dynamic-water {
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(to top, rgba(33, 150, 243, 0.85), rgba(100, 181, 246, 0.65));
+            transition: height 0.5s ease-in-out;
+            border-radius: inherit;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            font-family: 'Fredoka One', cursive;
+            padding: 10px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn:active { transform: scale(0.95); }
+
+        .btn-reload { background: var(--danger); color: white; }
+        .btn-download { background: var(--success); color: white; font-size: 1.1rem; width: 100%; padding: 15px; margin-top: 20px;}
+
+        /* 5. Hasil Pengamatan */
+        .observation-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--dark-blue);
+            margin: 20px 0 10px 0;
+        }
+
+        .obs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            font-size: 1rem;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .obs-table th {
+            background-color: #34495E;
+            color: white;
+            padding: 12px;
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid #2C3E50;
+        }
+
+        .obs-table td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #BDC3C7;
+        }
+
+        .obs-table select {
+            width: 90%;
+            padding: 8px;
+            border: 1px solid #BDC3C7;
+            border-radius: 6px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            color: #333;
+            outline: none;
+            background-color: white;
+            cursor: pointer;
+        }
+
+        .obs-table select:focus {
+            border-color: var(--primary);
+        }
+
+        .question-section {
+            margin-top: 20px;
+        }
+
+        .question-block {
+            background: #F9F9F9;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .question-block p {
+            margin-top: 0;
+            font-weight: bold;
+            color: #333;
+        }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+            padding: 10px;
+            border: 2px solid #DDD;
+            border-radius: 8px;
+            font-family: 'Quicksand', sans-serif;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        /* 6. Pembahasan & Ilustrasi Partikel */
+        .pembahasan-box {
+            background: #E8F5E9;
+            border: 2px solid #A5D6A7;
+            padding: 20px;
+            border-radius: 16px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .particle-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            background: white;
+            border: 2px solid #A5D6A7;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .particle-box {
+            width: 150px;
+            height: 100px;
+            border: 2px dashed #4CAF50;
+            position: relative;
+            background: #F1F8E9;
+            border-radius: 8px;
+        }
+
+        .particle {
+            width: 14px;
+            height: 14px;
+            background: #2196F3;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        /* 7. Kesimpulan */
+        .kesimpulan-box {
+            background: #FFF3E0;
+            border: 2px solid #FFE0B2;
+            padding: 20px;
+            border-radius: 16px;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>VLab – Zat Cair dan Ciri-cirinya</h1>
+    <h2>Untuk Kelas IV SD/MI</h2>
+
+    <h3>1. Identitas Siswa</h3>
+    <div class="identity-box">
+        <div class="form-group">
+            <label for="nama">Nama Lengkap:</label>
+            <input type="text" id="nama" placeholder="Isi disini">
+        </div>
+        <div class="form-group">
+            <label for="kelas">Kelas / No. Absen:</label>
+            <input type="text" id="kelas" placeholder="Contoh: IV A / 01">
+        </div>
+        <div class="form-group">
+            <label for="sekolah">Asal Sekolah/Madrasah:</label>
+            <input type="text" id="sekolah" placeholder="Contoh: SD Nusantara">
+        </div>
+    </div>
+
+    <h3>2. Petunjuk Praktikum</h3>
+    <div class="instruction-box">
+        <ul>
+            <li>Isi terlebih dahulu <b>Nama, Kelas, dan Nama Sekolah Anda</b> pada kolom identitas di atas.</li>
+            <li>Amati bentuk awal dari objek <b>segelas air</b> pada Rak Penyimpanan di bawah (Benda Cair).</li>
+            <li>Klik dan geser (<i>drag & drop</i>) objek <b>segelas air</b> secara bergantian ke dalam <b>Gelas Ukur, Mangkuk, dan Toples</b>.</li>
+            <li>Perhatikan objek dari luar wadah transparan tersebut: Apakah mengalami perubahan bentuk?</li>
+            <li>Gunakan tombol <b>Ulangi Eksperimen</b> untuk mengembalikan objek ke tempat semula sebelum menguji objek berikutnya.</li>
+        </ul>
+    </div>
+
+    <h3>3 & 4. Ruang Lab Interaktif</h3>
+    <div class="lab-area">
+        <div class="shelf">
+            <div class="item water-item" id="water-1" draggable="true">
+                <div class="glass-water"><div class="water-fill"></div></div>
+                <span class="item-label">Gelas Air 1<br>(100 ml)</span>
+            </div>
+            
+            <div class="item water-item" id="water-2" draggable="true">
+                <div class="glass-water"><div class="water-fill"></div></div>
+                <span class="item-label">Gelas Air 2<br>(100 ml)</span>
+            </div>
+
+            <div class="item water-item" id="water-3" draggable="true">
+                <div class="glass-water"><div class="water-fill"></div></div>
+                <span class="item-label">Gelas Air 3<br>(100 ml)</span>
+            </div>
+        </div>
+
+        <div class="table-area">
+            <div class="receiver-container">
+                <div class="receiver-wadah gelas-ukur" data-wadah="Gelas Ukur">
+                    <div class="dynamic-water"></div>
+                </div>
+                <span class="item-label">Gelas Ukur<br>(100 ml)</span>
+            </div>
+
+            <div class="receiver-container">
+                <div class="receiver-wadah mangkuk-custom" data-wadah="Mangkuk Transparan">
+                    <div class="dynamic-water"></div>
+                </div>
+                <span class="item-label">Mangkuk<br>(100 ml)</span>
+            </div>
+
+            <div class="receiver-container">
+                <div class="receiver-wadah toples" data-wadah="Toples">
+                    <div class="dynamic-water"></div>
+                </div>
+                <span class="item-label">Toples<br>(100 ml)</span>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button class="btn btn-reload" id="btn-reset">🔄 Ulangi Eksperimen</button>
+        </div>
+    </div>
+
+    <h3>5. Hasil Pengamatan</h3>
+    
+    <div class="observation-title">A. Tabel Pengamatan Bentuk</div>
+    <table class="obs-table">
+        <thead>
+            <tr>
+                <th style="width: 25%;">Benda</th>
+                <th style="width: 25%;">Gelas Ukur</th>
+                <th style="width: 25%;">Mangkuk</th>
+                <th style="width: 25%;">Toples</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><b>Air</b></td>
+                <td>
+                    <select id="t1_gelas" onchange="checkAnswers()">
+                        <option value="">- Pilih -</option>
+                        <option value="Tetap">Tetap</option>
+                        <option value="Berubah">Berubah</option>
+                    </select>
+                </td>
+                <td>
+                    <select id="t1_mangkuk" onchange="checkAnswers()">
+                        <option value="">- Pilih -</option>
+                        <option value="Tetap">Tetap</option>
+                        <option value="Berubah">Berubah</option>
+                    </select>
+                </td>
+                <td>
+                    <select id="t1_toples" onchange="checkAnswers()">
+                        <option value="">- Pilih -</option>
+                        <option value="Tetap">Tetap</option>
+                        <option value="Berubah">Berubah</option>
+                    </select>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="question-section">
+        <div class="question-block">
+            <p>1. Ketika air dimasukkan ke dalam setiap wadah, apakah air tersebut berubah bentuk menjadi seperti wadahnya? Jelaskan analisis Anda!</p>
+            <textarea id="q1" placeholder="Tulis jawabanmu di sini..." oninput="checkAnswers()"></textarea>
+        </div>
+        <div class="question-block">
+            <p>2. Mengapa air bisa berubah bentuk namun tidak berubah volumenya meskipun diletakkan di tempat atau wadah yang berbeda-beda?</p>
+            <textarea id="q2" placeholder="Tulis jawabanmu di sini..." oninput="checkAnswers()"></textarea>
+        </div>
+        <div class="question-block">
+            <p>3. Sebutkan 3 contoh benda cair lainnya yang berada di dalam ruang kelas atau di sekitarmu!</p>
+            <textarea id="q3" placeholder="Tulis jawabanmu di sini..." oninput="checkAnswers()"></textarea>
+        </div>
+    </div>
+
+    <div class="pembahasan-box" id="pembahasan">
+        <h3>6. Pembahasan Ilmuwan Cilik</h3>
+        <p>Hebat! Kamu telah menyelesaikan pengamatan. Ketika kamu menuangkan air dari <b>Gelas Air</b> ke wadah lain, zat cair menunjukkan karakteristik yang unik:</p>
+        <ul>
+            <li><b>Bentuknya Berubah-ubah:</b> Menyesuaikan dengan wadah yang ditempatinya (Gelas Ukur, Mangkuk Transparan, atau Toples).</li>
+            <li><b>Volumenya Tetap:</b> Meskipun berpindah wadah, jumlah/volume air tetap sama (100 ml) tidak bertambah maupun berkurang.</li>
+        </ul>
+        <p><b>Mengapa demikian?</b> Hal ini terjadi karena partikel penyusun zat cair memiliki sifat khusus. Yuk lihat ilustrasinya di bawah!</p>
+        
+        <div class="particle-container">
+            <div style="text-align: center; margin-right: 20px;">
+                <p><b>Ilustrasi Partikel Zat Cair:</b><br><small>Renggang, tidak beraturan, dan bebas bergerak.</small></p>
+            </div>
+            <div class="particle-box" id="particle-box"></div>
+        </div>
+    </div>
+
+    <h3>7. Kesimpulan</h3>
+    <div class="kesimpulan-box">
+        <p><b>Yuk Rumuskan Kesimpulanmu secara mandiri!</b><br>Rumuskan kesimpulan mengenai ciri-ciri utama dari zat cair terkait bentuk dan volumenya!</p>
+        <textarea id="kesimpulan" placeholder="Kesimpulanku: Zat cair itu memiliki ciri..."></textarea>
+    </div>
+
+    <button class="btn btn-download" onclick="downloadWord()">💾 Unduh & Simpan Hasil Belajar (Word)</button>
+</div>
+
+<script>
+    // --- Logika Drag and Drop ---
+    const waterItems = document.querySelectorAll('.water-item');
+    const receivers = document.querySelectorAll('.receiver-wadah');
+    const resetBtn = document.getElementById('btn-reset');
+    let draggedElement = null;
+
+    waterItems.forEach(item => {
+        item.addEventListener('dragstart', (e) => {
+            draggedElement = item;
+            e.dataTransfer.setData('text/plain', item.id);
+        });
+    });
+
+    receivers.forEach(receiver => {
+        receiver.addEventListener('dragover', (e) => {
+            e.preventDefault();
+        });
+
+        receiver.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const id = e.dataTransfer.getData('text/plain');
+            if (id && draggedElement) {
+                const fill = draggedElement.querySelector('.water-fill');
+                fill.style.height = '0%';
+                
+                const targetFluid = receiver.querySelector('.dynamic-water');
+                
+                // PERUBAHAN 3: Air di gelas ukur dibuat pas setinggi 84% agar tepat di garis penanda 100ml top scale
+                if(receiver.classList.contains('gelas-ukur')) {
+                    targetFluid.style.height = '84%';
+                } else {
+                    targetFluid.style.height = '100%';
+                }
+            }
+        });
+    });
+
+    resetBtn.addEventListener('click', () => {
+        waterItems.forEach(item => {
+            item.querySelector('.water-fill').style.height = '70%';
+        });
+        receivers.forEach(r => {
+            r.querySelector('.dynamic-water').style.height = '0%';
+        });
+    });
+
+    // --- Logika Deteksi Jawaban & Animasi Partikel ---
+    function checkAnswers() {
+        const q1 = document.getElementById('q1').value.trim();
+        const q2 = document.getElementById('q2').value.trim();
+        const q3 = document.getElementById('q3').value.trim();
+        
+        const t1 = document.getElementById('t1_gelas').value;
+        const t2 = document.getElementById('t1_mangkuk').value;
+        const t3 = document.getElementById('t1_toples').value;
+
+        const pembahasan = document.getElementById('pembahasan');
+
+        if (q1.length > 5 && q2.length > 5 && q3.length > 5 && t1 && t2 && t3) {
+            if(pembahasan.style.display !== 'block') {
+                pembahasan.style.display = 'block';
+                generateParticles();
+            }
+        }
+    }
+
+    function generateParticles() {
+        const box = document.getElementById('particle-box');
+        box.innerHTML = ''; 
+        const positions = [
+            {t:10, l:15}, {t:15, l:50}, {t:20, l:90}, {t:12, l:120},
+            {t:40, l:25}, {t:45, l:65}, {t:38, l:105}, {t:50, l:130},
+            {t:70, l:10}, {t:75, l:45}, {t:68, l:80}, {t:72, l:115}
+        ];
+        
+        positions.forEach(pos => {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.top = pos.t + 'px';
+            p.style.left = pos.l + 'px';
+            box.appendChild(p);
+        });
+    }
+
+    // --- 8. Logika Export Ke Microsoft Word (.doc) ---
+    function downloadWord() {
+        const nama = document.getElementById('nama').value || '...................';
+        const kelas = document.getElementById('kelas').value || '...................';
+        const sekolah = document.getElementById('sekolah').value || '...................';
+        
+        const jw1 = document.getElementById('q1').value || '(Belum diisi)';
+        const jw2 = document.getElementById('q2').value || '(Belum diisi)';
+        const jw3 = document.getElementById('q3').value || '(Belum diisi)';
+        const kesimpulan = document.getElementById('kesimpulan').value || '(Belum diisi)';
+
+        const t1 = document.getElementById('t1_gelas').value || '-';
+        const t2 = document.getElementById('t1_mangkuk').value || '-';
+        const t3 = document.getElementById('t1_toples').value || '-';
+
+        const content = `
+            <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+            <head><title>Laporan Praktikum VLab</title>
+            <style>
+                body { font-family: 'Arial', sans-serif; line-height: 1.6; }
+                h1 { text-align: center; color: #4A90E2; }
+                .table-id { width: 100%; border: none; margin-bottom: 20px; }
+                .doc-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+                .doc-table th { background-color: #34495E; color: white; padding: 8px; border: 1px solid #333; }
+                .doc-table td { padding: 8px; text-align: center; border: 1px solid #333; }
+                .box { border: 1px solid #333; padding: 10px; margin-bottom: 10px; background-color: #f9f9f9; }
+                .footer { text-align: center; margin-top: 50px; font-size: 12px; color: #777; }
+            </style>
+            </head>
+            <body>
+                <h1>LAPORAN HASIL PRAKTIKUM VIRTUAL LAB</h1>
+                <h3 style="text-align:center;">ZAT CAIR DAN CIRI-CIRINYA (KELAS IV SD/MI)</h3>
+                <hr/>
+                
+                <table class="table-id">
+                    <tr><td><b>Nama Lengkap</b></td><td>: ${nama}</td></tr>
+                    <tr><td><b>Kelas / No. Absen</b></td><td>: ${kelas}</td></tr>
+                    <tr><td><b>Sekolah/Madrasah</b></td><td>: ${sekolah}</td></tr>
+                    <tr><td><b>Keterangan Status</b></td><td>: <b style="color:green;">SUDAH MELAKUKAN PRAKTIKUM</b></td></tr>
+                </table>
+                <hr/>
+
+                <h3>A. TABEL PENGAMATAN BENTUK BENDA</h3>
+                <table class="doc-table">
+                    <thead>
+                        <tr>
+                            <th>Benda</th>
+                            <th>Gelas Ukur (100 ml)</th>
+                            <th>Mangkuk (100 ml)</th>
+                            <th>Toples (100 ml)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Air</b></td>
+                            <td>${t1}</td>
+                            <td>${t2}</td>
+                            <td>${t3}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>B. HASIL PENGAMATAN JAWABAN</h3>
+                <p><b>Pertanyaan 1:</b> Ketika air dimasukkan ke dalam setiap wadah, apakah air tersebut berubah bentuk menjadi seperti wadahnya? Jelaskan analisis Anda!</p>
+                <div class="box"><i>Jawaban Siswa:</i><br>${jw1}</div>
+
+                <p><b>Pertanyaan 2:</b> Mengapa air bisa berubah bentuk namun tidak berubah volumenya meskipun diletakkan di tempat atau wadah yang berbeda-beda?</p>
+                <div class="box"><i>Jawaban Siswa:</i><br>${jw2}</div>
+
+                <p><b>Pertanyaan 3:</b> Sebutkan 3 contoh benda cair lainnya yang berada di dalam ruang kelas atau di sekitarmu!</p>
+                <div class="box"><i>Jawaban Siswa:</i><br>${jw3}</div>
+
+                <h3>C. PEMBAHASAN MATERI (ILMUWAN CILIK)</h3>
+                <p>Zat cair memiliki karakteristik bentuk yang berubah-ubah mengikuti wadahnya, namun volumenya tetap konstan. Hal ini disebabkan karena partikel penyusun zat cair letaknya renggang, tidak beraturan, dan memiliki kebebasan bergerak yang cukup.</p>
+
+                <h3>D. KESIMPULAN MANDIRI</h3>
+                <div class="box"><i>Kesimpulan Siswa:</i><br>${kesimpulan}</div>
+
+                <div class="footer">
+                    <p>Dicetak otomatis melalui Aplikasi VLab Interaktif - 2026</p>
+                </div>
+            </body>
+            </html>
+        `;
+
+        const blob = new Blob(['\ufeff' + content], { type: 'application/msword' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Laporan_VLab_ZatCair_${nama.replace(/\s+/g, '_')}.doc`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    }
+</script>
+
+</body>
+</html>
